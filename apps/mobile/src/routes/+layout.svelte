@@ -1,12 +1,31 @@
+<!--
+ *
+ *
+ *
+-->
 <script lang="ts">
   import '../app.css';
   import { onMount } from 'svelte';
 
-  export const prerender = true;
+  /**
+   *
+   *
+   *
+   */
   export const ssr = false;
 
+  /**
+   *
+   *
+   *
+   */
   let { children } = $props();
 
+  /**
+   *
+   *
+   *
+   */
   onMount(async () => {
     const { StatusBar, Style } = await import('@capacitor/status-bar');
     const { SafeArea } = await import('capacitor-plugin-safe-area');
@@ -18,6 +37,12 @@
   });
 </script>
 
+
+<!--
+ *
+ *
+ *
+-->
 <div class="app" style="padding-top: var(--safe-area-top); padding-bottom: var(--safe-area-bottom);">
   {@render children?.()}
 </div>
