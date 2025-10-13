@@ -1,2 +1,2 @@
 @import 'tailwindcss';
-@source '../../packages/flowbite-svelte/src/lib';
+@source '../../../packages/ui/**/*.svelte';
