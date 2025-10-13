@@ -1,2 +1,2 @@
 @import 'tailwindcss';
-@import '@myapp/ui/styles';
+@source '../../packages/flowbite-svelte/src/lib';

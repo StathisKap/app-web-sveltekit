@@ -23,7 +23,6 @@
 		"vite": "^7.1.7"
 	},
 	"dependencies": {
-		"@myapp/ui": "workspace:*",
-		"@myapp/core": "workspace:*"
+		"@myapp/ui": "workspace:*"
 	}
 }

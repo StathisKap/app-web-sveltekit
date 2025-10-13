@@ -1,10 +1,12 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { Button } from '@myapp/ui';
+  import * as Button from '@myapp/flowbite-svelte/src/lib/buttons';
+  let count = 0;
 
   async function handleClick() {
     const { Haptics, ImpactStyle } = await import('@capacitor/haptics');
     await Haptics.impact({ style: ImpactStyle.Light });
+    count++;
   }
 
   onMount(async () => {
@@ -22,5 +24,9 @@
 <main class="p-8">
   <h1 class="text-2xl font-bold mb-4">Hello World</h1>
 
-  <Button onclick={handleClick}>Click Me Again!</Button>
+  <Button.Button onclick={handleClick}>Click Me Again!</Button.Button>
+
+  <div class="mt-4">
+    Clicked {count} times
+  </div>
 </main>
