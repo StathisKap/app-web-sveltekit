@@ -1,4 +1,2 @@
 @import 'tailwindcss';
 @import '@myapp/ui/styles';
-
-@source "../../packages/ui/src/**/*.svelte";
