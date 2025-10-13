@@ -1,0 +1,14 @@
+{
+  "name": "app-web-sveltekit",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:web": "pnpm --filter web dev --port 3000",
+    "dev:mobile": "pnpm --filter mobile dev --port 3001",
+    "dev": "pnpm --parallel --filter './apps/*' dev",
+    "build:web": "pnpm --filter web build",
+    "build:mobile": "pnpm --filter mobile build",
+    "build": "pnpm --parallel --filter './apps/*' build"
+  },
+  "packageManager": "pnpm@10.12.4"
+}
