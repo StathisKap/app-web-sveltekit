@@ -12,13 +12,6 @@
    *
    *
    */
-  export const ssr = false;
-
-  /**
-   *
-   *
-   *
-   */
   let { children } = $props();
 
   /**

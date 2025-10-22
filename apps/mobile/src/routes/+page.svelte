@@ -7,9 +7,11 @@
   import { Haptics, ImpactStyle } from '@capacitor/haptics';
   import { App } from '@capacitor/app';
   import { LocalNotifications } from '@capacitor/local-notifications';
-  import { onMount } from 'svelte';
   import * as UI from '@myapp/ui';
   import * as C from '@myapp/core';
+  import * as API from '@myapp/api';
+  import { env } from '$env/dynamic/public';
+  import { onMount } from 'svelte';
 
   /**
    *
@@ -19,6 +21,7 @@
   let count = $state(0);
   let randomNumber: number | undefined = $state();
   let notificationPermission = $state<string>('');
+  let users = $state<API.types.User[]>([]);
 
   /**
    *
@@ -37,6 +40,16 @@
    */
   function handleGetRandomNumber() {
     randomNumber = C.getRandomNumber();
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function getUsers() {
+    const data = await API.home.users.getUsers();
+    users = data;
   }
 
   /**
@@ -88,6 +101,7 @@
    *
    */
   onMount(async () => {
+    API.supabase.supabaseClient.initialize(env.PUBLIC_SUPABASE_URL!, env.PUBLIC_SUPABASE_SERVICE_ROLE_KEY!);
     const { display } = await LocalNotifications.checkPermissions();
     notificationPermission = display;
 
@@ -123,6 +137,9 @@
     <UI.Button onclick={sendNotification}>
       Send Notification 🔔
     </UI.Button>
+    <UI.Button onclick={getUsers}>
+      Get Users
+    </UI.Button>
   </div>
   <div class="mt-4">
     Clicked {count} times
@@ -135,6 +152,14 @@
   {#if notificationPermission}
     <div class="text-xs text-gray-500 mt-2">
       Notification permission: {notificationPermission}
+    </div>
+  {/if}
+  {#if users.length > 0}
+    <div class="mt-4">
+      Users:
+      {#each users as user}
+        <div>{user.username}</div>
+      {/each}
     </div>
   {/if}
 </main>

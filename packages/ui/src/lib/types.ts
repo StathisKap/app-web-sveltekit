@@ -12,7 +12,7 @@ import type { Snippet } from "svelte";
  *
  */
 export type ButtonProps = {
-  children: Snippet;
+  children?: Snippet;
   onclick?: () => void;
   class?: string;
 };

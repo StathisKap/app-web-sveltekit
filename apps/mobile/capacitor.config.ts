@@ -5,7 +5,7 @@ const config: CapacitorConfig = {
   appName: 'mobile',
   webDir: 'build',
   server: {
-    url: 'http://10.250.240.158:3001',
+    url: 'http://10.236.236.8:3001',
     cleartext: true
   }
 };

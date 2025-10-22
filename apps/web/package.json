@@ -24,6 +24,7 @@
 	},
 	"dependencies": {
 		"@myapp/ui": "workspace:*",
-		"@myapp/core": "workspace:*"
+		"@myapp/core": "workspace:*",
+		"@myapp/api": "workspace:*"
 	}
 }

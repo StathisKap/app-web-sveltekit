@@ -41,6 +41,7 @@
 		"@capacitor/status-bar": "^7.0.3",
 		"@myapp/core": "workspace:*",
 		"@myapp/ui": "workspace:*",
+		"@myapp/api": "workspace:*",
 		"@tauri-apps/api": "^2.8.0",
 		"@tauri-apps/plugin-notification": "^2.3.1",
 		"capacitor-plugin-safe-area": "^4.0.0"
